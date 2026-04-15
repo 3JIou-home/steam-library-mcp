@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "steam-library-mcp"
+version = "0.1.0"
+description = "MCP server for profiling a Steam library and recommending recent games."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "httpx>=0.27,<1",
+  "mcp[cli]>=1.27.0,<2",
+  "pydantic>=2.7,<3",
+]
+
+[project.scripts]
+steam-library-mcp = "steam_library_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["steam_library_mcp*"]
